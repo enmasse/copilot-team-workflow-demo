@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "local-memory-mcp",
   "description": "Runs the file-based local memory MCP source and provides safe-use guidance.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Demo Maintainer"
   },
