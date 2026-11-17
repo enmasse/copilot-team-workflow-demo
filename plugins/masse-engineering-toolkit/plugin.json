@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "masse-engineering-toolkit",
+  "version": "1.0.0",
+  "description": "Shared Masse Copilot skills and a review-comments agent for engineering teams.",
+  "author": {
+    "name": "masse"
+  },
+  "keywords": ["masse", "skills", "agents", "engineering"]
+}

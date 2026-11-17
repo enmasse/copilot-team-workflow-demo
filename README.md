@@ -5,6 +5,7 @@ A synthetic example for a talk about turning an individual Copilot workflow into
 ## What's here
 
 - `plugins/sample-service-toolkit/` — a small Agent Plugins 1.0 plugin with one skill and one Copilot-specific agent.
+- `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` agent.
 - `.github/plugin/marketplace.json` — a marketplace catalog for local demo use.
 - `sample-project/` — an intentionally small Node.js service to use as the agent's task context.
 - `presentation/index.html` — a self-contained, keyboard-navigable HTML slide deck.
@@ -25,6 +26,7 @@ Or register the marketplace from the local checkout:
 copilot plugin marketplace add .
 copilot plugin marketplace browse team-practice-demo
 copilot plugin install sample-service-toolkit@team-practice-demo
+copilot plugin install masse-engineering-toolkit@team-practice-demo
 ```
 
 For the demo task, ask the `sample-service-helper` agent to add a `GET /health` endpoint to `sample-project`, returning a small JSON health response. Review the change and run the existing tests with:
