@@ -5,6 +5,7 @@ A synthetic example for a talk about turning an individual Copilot workflow into
 ## What's here
 
 - `plugins/sample-service-toolkit/` — a small Agent Plugins 1.0 plugin with one skill and one Copilot-specific agent.
+- `plugins/local-memory-mcp/` — an Agent Plugins 1.0 plugin that configures the local memory MCP server and includes a skill for safe memory use. The server executable must be installed separately and available on `PATH`; its SQLite data is not included.
 - `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` agent and an always-on `masse.mdc` rules file.
 - `.github/plugin/marketplace.json` — a marketplace catalog for local demo use.
 - `sample-project/` — an intentionally small Node.js service to use as the agent's task context.
@@ -26,6 +27,7 @@ Or register the marketplace from the local checkout:
 copilot plugin marketplace add .
 copilot plugin marketplace browse team-practice-demo
 copilot plugin install sample-service-toolkit@team-practice-demo
+copilot plugin install local-memory-mcp@team-practice-demo
 copilot plugin install masse-engineering-toolkit@team-practice-demo
 ```
 

@@ -4,7 +4,7 @@
     "name": "Demo Maintainer"
   },
   "metadata": {
-    "description": "Copilot plugins for a team-practice presentation: a small sample plugin and a broader engineering toolkit.",
+    "description": "Copilot plugins for a team-practice presentation: a sample plugin, an engineering toolkit, and a local memory MCP configuration.",
     "version": "0.2.0"
   },
   "plugins": [
@@ -13,6 +13,12 @@
       "description": "A reusable small-change skill and focused helper agent for the synthetic sample service.",
       "version": "0.1.0",
       "source": "./plugins/sample-service-toolkit"
+    },
+    {
+      "name": "local-memory-mcp",
+      "description": "Configuration for the local memory MCP server with safe-use guidance.",
+      "version": "0.1.0",
+      "source": "./plugins/local-memory-mcp"
     },
     {
       "name": "masse-engineering-toolkit",
