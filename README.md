@@ -46,4 +46,4 @@ Copilot plugin support and installation details vary by surface. See the [Copilo
 
 ## Presentation
 
-Open `presentation/index.html` in the embedded HTML viewer or a browser. Use the arrow keys, Page Up/Page Down, Home/End, or the on-screen controls to navigate.
+Open `presentation/index.html` in the embedded HTML viewer or a browser. Use the arrow keys, Page Up/Page Down, Home/End, or the on-screen controls to navigate. Each slide can be reopened with its `#slide-N` URL fragment; use the browser's print command for one slide per page.

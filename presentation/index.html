@@ -72,8 +72,8 @@
     }
 
     h1, h2, p { margin: 0; }
-    h1 { max-width: 900px; font-size: clamp(2.6rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.055em; }
-    h2 { max-width: 900px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.04em; }
+    h1 { max-width: 900px; font-size: clamp(1.8rem, min(5vw, 7vh), 4rem); line-height: 1.04; letter-spacing: -.04em; }
+    .slide:first-child h1 { font-size: clamp(2.6rem, min(7vw, 10vh), 5.7rem); line-height: .99; letter-spacing: -.055em; }
     .lede { max-width: 820px; color: var(--muted); font-size: clamp(1.2rem, 2.4vw, 1.8rem); line-height: 1.45; }
     .accent { color: var(--accent); }
     .accent-2 { color: var(--accent-2); }
@@ -118,9 +118,11 @@
     }
 
     .steps { counter-reset: step; list-style: none; padding: 0; }
-    .steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: start; }
+    .steps li { counter-increment: step; position: relative; padding-left: 2.8rem; }
     .steps li::before {
       content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 0;
       color: var(--accent);
       font: 800 .9rem ui-monospace, Consolas, monospace;
       padding-top: .18rem;
@@ -166,30 +168,54 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+
+    @page { size: landscape; margin: .4in; }
+
+    @media print {
+      body {
+        min-height: 0;
+        background: var(--bg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck { display: block; min-height: 0; padding: 0; }
+      .slides { display: block; width: 100%; min-height: 0; }
+      .slide {
+        display: grid !important;
+        min-height: calc(100vh - .8in);
+        margin: 0;
+        break-after: page;
+        page-break-after: always;
+        box-shadow: none;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .footer, .progress { display: none; }
+    }
   </style>
 </head>
 <body>
   <main class="deck" aria-label="Presentation">
     <div class="slides" aria-live="polite">
-      <section class="slide active" aria-label="Slide 1 of 10">
+      <section class="slide active" id="slide-1" aria-label="Slide 1 of 10">
         <p class="eyebrow">Opening · 2 min</p>
         <h1>From Personal Prompts <span class="accent">to Team Practice</span></h1>
         <p class="lede">Sharing Copilot skills and agents—without copying a company playbook or making every workflow one-size-fits-all.</p>
         <p class="title-footer">30-minute talk · Synthetic example · GitHub-hosted demo</p>
       </section>
 
-      <section class="slide" aria-label="Slide 2 of 10">
+      <section class="slide" id="slide-2" aria-label="Slide 2 of 10">
         <p class="eyebrow">The question · 2 min</p>
-        <h2>How does a useful personal workflow become <span class="accent">team-ready</span>?</h2>
+        <h1>How does a useful personal workflow become <span class="accent">team-ready</span>?</h1>
         <div class="grid">
           <article class="card"><h3>Keep the expertise</h3><p>Capture repeatable guidance and a clearly scoped specialist task.</p></article>
           <article class="card"><h3>Keep the flexibility</h3><p>Give teammates a shared starting point they can review and adapt.</p></article>
         </div>
       </section>
 
-      <section class="slide" aria-label="Slide 3 of 10">
+      <section class="slide" id="slide-3" aria-label="Slide 3 of 10">
         <p class="eyebrow">Start with a real need · 3 min</p>
-        <h2>Choose a workflow that already <span class="accent">helps someone</span>.</h2>
+        <h1>Choose a workflow that already <span class="accent">helps someone</span>.</h1>
         <ul>
           <li>Notice where an individual prompt or checklist repeatedly saves effort.</li>
           <li>Separate the durable guidance from personal context and one-off details.</li>
@@ -197,9 +223,9 @@
         </ul>
       </section>
 
-      <section class="slide" aria-label="Slide 4 of 10">
+      <section class="slide" id="slide-4" aria-label="Slide 4 of 10">
         <p class="eyebrow">Safe adaptation · 3 min</p>
-        <h2>Reuse the <span class="accent">pattern</span>, not the source content.</h2>
+        <h1>Reuse the <span class="accent">pattern</span>, not the source content.</h1>
         <div class="grid">
           <article class="card"><h3>Keep the structure</h3><p>Reusable skill, focused agent, clear package boundaries, and a review path.</p></article>
           <article class="card"><h3>Replace the specifics</h3><p>Invent names, instructions, examples, and data. Remove internal links and credentials.</p></article>
@@ -207,40 +233,40 @@
         <p class="callout">This demo uses invented material and does not reproduce organization-specific instructions.</p>
       </section>
 
-      <section class="slide" aria-label="Slide 5 of 10">
+      <section class="slide" id="slide-5" aria-label="Slide 5 of 10">
         <p class="eyebrow">Two useful building blocks · 4 min</p>
-        <h2>Guidance and specialization are <span class="accent">different jobs</span>.</h2>
+        <h1>Guidance and specialization are <span class="accent">different jobs</span>.</h1>
         <div class="grid">
-          <article class="card"><h3>Skill · how to do it</h3><p>Focused guidance such as conventional commits, C# style, Bicep, or testing: inspect the code, keep scope tight, report results. The toolkit bundles 19 of them.</p></article>
-          <article class="card"><h3>Agent · who handles it</h3><p>A review-comments agent works through pull-request threads one at a time, while a sample-service helper handles bounded changes in the demo project.</p></article>
+          <article class="card"><h3>Skill · how to do it</h3><p>Reusable guidance for a focused task—such as commits, C# style, Bicep, or testing. The toolkit bundles 19 skills.</p></article>
+          <article class="card"><h3>Agent · who handles it</h3><p>A review-comments agent helps work through PR threads; the sample helper handles a bounded change.</p></article>
         </div>
-                  <p class="lede">A skill can inform a task; an agent gives a specialized way to carry it out. Rules (<code>masse.mdc</code>) apply to every task, always on.</p>
+        <p class="lede">Skills guide a task; agents specialize in carrying it out. Always-on rules (<code>masse.mdc</code>) apply to every task.</p>
       </section>
 
-      <section class="slide" aria-label="Slide 6 of 10">
+      <section class="slide" id="slide-6" aria-label="Slide 6 of 10">
         <p class="eyebrow">Package for reuse · 3 min</p>
-        <h2>A plugin makes related pieces <span class="accent">easier to share</span>.</h2>
+        <h1>A plugin makes related pieces <span class="accent">easier to share</span>.</h1>
         <ul>
-          <li>A manifest names and describes the package.</li>
-          <li>The toolkit plugin bundles 19 skills, a review-comments agent, and an always-on rules file (<code>masse.mdc</code>) with team-wide conventions; the sample plugin shows the minimal form.</li>
-          <li>A marketplace catalog can make a plugin discoverable on supported surfaces.</li>
+          <li>A manifest names and describes the plugin.</li>
+          <li>The toolkit bundles 19 skills, a review-comments agent, and always-on rules (<code>masse.mdc</code>); the sample plugin shows a minimal setup.</li>
+          <li>A marketplace catalog helps people discover plugins on supported surfaces.</li>
         </ul>
         <p class="callout">The exact components and install flow vary by Copilot client. This demo targets Copilot CLI.</p>
       </section>
 
-      <section class="slide" aria-label="Slide 7 of 10">
+      <section class="slide" id="slide-7" aria-label="Slide 7 of 10">
         <p class="eyebrow">GitHub source · 3 min</p>
-        <h2>Keep source and access <span class="accent">clear</span>.</h2>
+        <h1>Keep source and access <span class="accent">clear</span>.</h1>
         <div class="grid">
           <article class="card"><h3>This demo</h3><p>One private personal repo holds the synthetic plugin, local marketplace catalog, sample service, and HTML deck.</p></article>
-          <article class="card"><h3>For team distribution</h3><p>Grant read access and verify the target client. GitHub's guidance says private marketplaces should be hosted in an organization.</p></article>
+          <article class="card"><h3>Before team distribution</h3><p>Verify the marketplace hosting and repository-access requirements for the Copilot client you plan to use.</p></article>
         </div>
-        <p class="callout">The personal private repo is suitable for the owner's demo; do not promise it works as a private team marketplace without validating the access path.</p>
+        <p class="callout">Don't assume the owner's local demo setup is ready for team distribution; confirm the target client's supported access path first.</p>
       </section>
 
-      <section class="slide" aria-label="Slide 8 of 10">
+      <section class="slide" id="slide-8" aria-label="Slide 8 of 10">
         <p class="eyebrow">Demo · 5 min</p>
-        <h2>One teammate, one <span class="accent">bounded task</span>.</h2>
+        <h1>One teammate, one <span class="accent">bounded task</span>.</h1>
         <ol class="steps">
           <li>Open the synthetic sample project and inspect its existing route and tests.</li>
           <li>Use the focused helper to add <code>GET /health</code> with a small JSON response.</li>
@@ -249,24 +275,24 @@
         </ol>
       </section>
 
-      <section class="slide" aria-label="Slide 9 of 10">
+      <section class="slide" id="slide-9" aria-label="Slide 9 of 10">
         <p class="eyebrow">Review before sharing · 3 min</p>
-        <h2>Shared agent guidance is <span class="accent-2">team infrastructure</span>.</h2>
+        <h1>Shared agent guidance is <span class="accent-2">team infrastructure</span>.</h1>
         <div class="grid">
           <article class="card"><h3>Check the content</h3><p>Search for secrets, internal identifiers, URLs, proprietary rules, and accidental dependencies.</p></article>
           <article class="card"><h3>Check the behavior</h3><p>Use representative prompts, inspect outputs, run tests, and ask a teammate to review.</p></article>
         </div>
       </section>
 
-      <section class="slide" aria-label="Slide 10 of 10">
+      <section class="slide" id="slide-10" aria-label="Slide 10 of 10">
         <p class="eyebrow">Maintenance, takeaways, questions · 2 min</p>
-        <h2>Make team expertise <span class="accent">accessible</span>, not mandatory.</h2>
+        <h1>Make team expertise <span class="accent">accessible</span>, not mandatory.</h1>
         <ul>
           <li>Extract what is repeatable; leave personal and sensitive context behind.</li>
           <li>Use skills for reusable guidance, agents for focused work, and plugins to package.</li>
           <li>Review, maintain, and adapt shared resources as the team learns.</li>
         </ul>
-        <p class="lede">What small workflow would your team benefit from sharing?</p>
+        <p class="lede">Next: pick one repeatable task, pilot it with a teammate, and review the result before sharing it.</p>
       </section>
     </div>
 
@@ -290,7 +316,12 @@
       const next = document.getElementById("next");
       let current = 0;
 
-      function show(index) {
+      function hashIndex() {
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        return match ? Number(match[1]) - 1 : 0;
+      }
+
+      function show(index, updateHash = true) {
         current = Math.max(0, Math.min(slides.length - 1, index));
         slides.forEach((slide, i) => {
           slide.classList.toggle("active", i === current);
@@ -300,10 +331,12 @@
         progress.style.width = `${((current + 1) / slides.length) * 100}%`;
         previous.disabled = current === 0;
         next.disabled = current === slides.length - 1;
+        if (updateHash) window.location.hash = `slide-${current + 1}`;
       }
 
       previous.addEventListener("click", () => show(current - 1));
       next.addEventListener("click", () => show(current + 1));
+      window.addEventListener("hashchange", () => show(hashIndex(), false));
       document.addEventListener("keydown", (event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (["ArrowRight", "PageDown", " "].includes(event.key)) {
@@ -319,7 +352,7 @@
         }
       });
 
-      show(0);
+      show(hashIndex());
     })();
   </script>
 </body>
