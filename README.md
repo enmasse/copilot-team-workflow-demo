@@ -1,0 +1,45 @@
+# Copilot Team Workflow Demo
+
+A synthetic example for a talk about turning an individual Copilot workflow into something a team can review, reuse, and maintain.
+
+## What's here
+
+- `plugins/sample-service-toolkit/` — a small Agent Plugins 1.0 plugin with one skill and one Copilot-specific agent.
+- `.github/plugin/marketplace.json` — a marketplace catalog for local demo use.
+- `sample-project/` — an intentionally small Node.js service to use as the agent's task context.
+- `presentation/index.html` — a self-contained, keyboard-navigable HTML slide deck.
+
+Everything in the sample plugin and project is invented for demonstration.
+
+## Try the plugin locally
+
+From the repository root, install the plugin directly:
+
+```sh
+copilot plugin install ./plugins/sample-service-toolkit
+```
+
+Or register the marketplace from the local checkout:
+
+```sh
+copilot plugin marketplace add .
+copilot plugin marketplace browse team-practice-demo
+copilot plugin install sample-service-toolkit@team-practice-demo
+```
+
+For the demo task, ask the `sample-service-helper` agent to add a `GET /health` endpoint to `sample-project`, returning a small JSON health response. Review the change and run the existing tests with:
+
+```sh
+cd sample-project
+node --test
+```
+
+## Sharing and repository access
+
+This repository is private under a personal GitHub account. The local-checkout flow above is intended for the owner's demo. GitHub's marketplace guidance says private marketplaces should be hosted in an organization and that users need repository read access. Before sharing this plugin as a private marketplace with a team, move the marketplace to an appropriate organization-owned repository and verify each member's access.
+
+Copilot plugin support and installation details vary by surface. See the [Copilot CLI plugin guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing) and [marketplace sharing guide](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/create-and-share-plugin-marketplaces).
+
+## Presentation
+
+Open `presentation/index.html` in the embedded HTML viewer or a browser. Use the arrow keys, Page Up/Page Down, Home/End, or the on-screen controls to navigate.

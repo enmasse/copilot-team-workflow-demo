@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sample-service-toolkit",
+  "description": "Synthetic reusable guidance and a focused agent for small changes to the demo service.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Demo Maintainer"
+  },
+  "license": "MIT",
+  "keywords": [
+    "demo",
+    "sample-service",
+    "team-workflow"
+  ]
+}
