@@ -3,13 +3,15 @@
   "mcpServers": {
     "memory": {
       "type": "stdio",
-      "command": "dotnet",
+      "command": "powershell",
       "args": [
-        "run",
-        "--file",
-        "${PLUGIN_ROOT}\\server\\memory.cs"
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${PLUGIN_ROOT}/server/start.ps1"
       ],
-      "cwd": "${PLUGIN_ROOT}\\server",
+      "cwd": "${PLUGIN_ROOT}/server",
       "env": {
         "COPILOT_MEMORY_HOME": "${PLUGIN_DATA}"
       }
