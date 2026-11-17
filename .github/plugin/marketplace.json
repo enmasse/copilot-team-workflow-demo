@@ -22,8 +22,8 @@
     },
     {
       "name": "masse-engineering-toolkit",
-      "description": "19 shared engineering skills (C#, .NET, Azure, Bicep, testing, commits, ADRs, work items), a pull-request review-comments agent, and an always-on rules file.",
-      "version": "1.1.0",
+      "description": "19 shared engineering skills (C#, .NET, Azure, Bicep, testing, commits, ADRs, work items),       a pull-request review-comments agent, an iterative HTML presentation agent, and an always-on rules file.",
+            "version": "1.2.0",
       "source": "./plugins/masse-engineering-toolkit"
     }
   ]
