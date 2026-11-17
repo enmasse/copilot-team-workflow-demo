@@ -16,8 +16,8 @@
     },
     {
       "name": "local-memory-mcp",
-      "description": "Configuration for the local memory MCP server with safe-use guidance.",
-      "version": "0.1.0",
+      "description": "File-based local memory MCP source with user-consented memory and handoff guidance.",
+      "version": "0.2.0",
       "source": "./plugins/local-memory-mcp"
     },
     {

@@ -1,5 +1,9 @@
 # Local Memory MCP
 
-This plugin configures Copilot to launch the `memory.exe` MCP server over stdio and includes the `memory-mcp` skill for safe retrieval and maintenance of durable context. Install the server separately and make `memory.exe` available on `PATH` before using the plugin.
+This plugin includes the file-based C# source for the local memory MCP server and the `memory-mcp` skill. It runs the source with the .NET 11 SDK; the SDK must be installed and `dotnet` available on `PATH`.
 
-The server executable and its SQLite data are not included. The existing MCP configuration points to a machine-specific executable path, so this plugin uses the executable name rather than copying that path or any local data.
+The server stores its SQLite database and settings under the plugin runtime's data directory. No existing database, configuration, executable, or build output is included. The source uses Foundry Local for embeddings; its first startup may contact the model catalog and download the configured embedding model.
+
+Memory data is stored locally in an unencrypted SQLite database. Recalled memories become part of the client conversation and may be sent to its model provider or retained in session history. Foundry Local may send minimal process telemetry.
+
+The source files are `server/memory.cs`, `server/MemoryStore.cs`, and `server/Embedder.cs`. The upstream source directory does not include a license file, so this plugin does not claim a license for the included source.
