@@ -3,7 +3,16 @@
   "mcpServers": {
     "memory": {
       "type": "stdio",
-      "command": "memory.exe"
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--file",
+        "${PLUGIN_ROOT}\\server\\memory.cs"
+      ],
+      "cwd": "${PLUGIN_ROOT}\\server",
+      "env": {
+        "COPILOT_MEMORY_HOME": "${PLUGIN_DATA}"
+      }
     }
   }
 }
