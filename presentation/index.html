@@ -214,7 +214,7 @@
           <article class="card"><h3>Skill · how to do it</h3><p>Focused guidance such as conventional commits, C# style, Bicep, or testing: inspect the code, keep scope tight, report results. The toolkit bundles 19 of them.</p></article>
           <article class="card"><h3>Agent · who handles it</h3><p>A review-comments agent works through pull-request threads one at a time, while a sample-service helper handles bounded changes in the demo project.</p></article>
         </div>
-        <p class="lede">A skill can inform a task; an agent gives a specialized way to carry it out.</p>
+                  <p class="lede">A skill can inform a task; an agent gives a specialized way to carry it out. Rules (<code>masse.mdc</code>) apply to every task, always on.</p>
       </section>
 
       <section class="slide" aria-label="Slide 6 of 10">
@@ -222,7 +222,7 @@
         <h2>A plugin makes related pieces <span class="accent">easier to share</span>.</h2>
         <ul>
           <li>A manifest names and describes the package.</li>
-          <li>The toolkit plugin bundles 19 skills and a review-comments agent; the sample plugin shows the minimal form.</li>
+          <li>The toolkit plugin bundles 19 skills, a review-comments agent, and an always-on rules file (<code>masse.mdc</code>) with team-wide conventions; the sample plugin shows the minimal form.</li>
           <li>A marketplace catalog can make a plugin discoverable on supported surfaces.</li>
         </ul>
         <p class="callout">The exact components and install flow vary by Copilot client. This demo targets Copilot CLI.</p>

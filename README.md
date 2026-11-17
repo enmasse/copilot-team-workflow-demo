@@ -5,7 +5,7 @@ A synthetic example for a talk about turning an individual Copilot workflow into
 ## What's here
 
 - `plugins/sample-service-toolkit/` — a small Agent Plugins 1.0 plugin with one skill and one Copilot-specific agent.
-- `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` agent.
+- `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` agent and an always-on `masse.mdc` rules file.
 - `.github/plugin/marketplace.json` — a marketplace catalog for local demo use.
 - `sample-project/` — an intentionally small Node.js service to use as the agent's task context.
 - `presentation/index.html` — a self-contained, keyboard-navigable HTML slide deck.

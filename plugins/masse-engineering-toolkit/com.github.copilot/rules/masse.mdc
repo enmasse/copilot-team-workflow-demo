@@ -1,0 +1,69 @@
+---
+description: Masse engineering instructions that apply across Masse repositories
+alwaysApply: true
+---
+
+# Masse engineering instructions
+
+These rules apply across Masse repositories. Repository-specific and domain rules belong in the consuming repository's own documentation and `.github/copilot-instructions.md`.
+
+## Code style
+
+- For C# changes, use the `masse-csharpstyle` skill and its `STYLEGUIDE.md` for concrete language and layout conventions. Keep architecture decisions with `masse-softwarearchitecture`; apply style within the agreed scope and respect explicit repository exceptions.
+- Prefer interpolated strings over concatenation or `string.Format` when combining text and values. Preserve formatting, culture, escaping, and emitted representations, and retain parameterized SQL and structured logging templates. Interpolate only trusted, fixed fragments into raw SQL, never runtime data.
+- Prefer existing framework MIME constants, such as `System.Net.Mime.MediaTypeNames.Application.Octet` and `ProblemJson`, over MIME string literals in API response attributes and response construction.
+- Prefer small, reusable generic helper methods over complex supporting logic embedded in business workflows, so the business happy path remains clear. Keep domain-specific rules with their owners and avoid unnecessary abstraction.
+- Do not edit generated files, such as EF Core migration `*.Designer.cs` files and model snapshots.
+
+## Naming
+
+- When adding test namespaces, avoid broad sibling namespaces that can change name resolution in existing tests; preserve existing tests unchanged when possible.
+
+## Commit messages
+
+- Use Conventional Commits for commit messages and pull request titles that will become commit messages: `<type>[(<scope>)][!]: <description>`.
+- Use the `masse-conventionalcommits` skill when writing, reviewing, or fixing these messages; it defines the validation rules, type selection, and semantic version impact.
+- Allowed types are `feat`, `fix`, `refactor`, `style`, `docs`, `chore`, `ci`, and `test`. Use the work item ID as the scope when one applies, for example `docs(123456): add conventional commit guidance`.
+- Write a short, lowercase, imperative description without a trailing period. Mark breaking changes with `!`; a `BREAKING CHANGE:` footer alone does not trigger a major version bump.
+- Only commit, amend, or rewrite history when the user explicitly asks.
+
+## Pull request review comments
+
+- Whenever a fix addresses a pull request comment, reply in the original review thread with what changed and where. Reference the published commit when available, and distinguish unpublished work from a delivered fix; do not substitute a disconnected top-level comment for an inline reply.
+- Begin every agent-authored pull request comment, review comment, and reply with **Copilot agent:** so it is clearly attributed to the agent rather than the user.
+- Read the latest thread before posting to avoid duplicate replies. A fix or reply does not by itself authorize resolving the thread; follow explicit user/reviewer instructions or the repository's review process.
+
+## Pipeline tasks
+
+- Before adding or changing pipeline tasks, inspect the surrounding job for checks with compatible runtime, setup, conditions, permissions, and failure handling. Prefer one task when it preserves execution order, failure propagation, reporting, and necessary isolation; keep tasks separate for concrete operational reasons. Before handing off for review, inspect the affected job and pipeline diff for redundant task boundaries and repeated setup. Consolidate orchestration without changing existing test scripts or frameworks unless the change is explicitly requested or independently necessary.
+
+## Testing
+
+- For new and changed tests, use the `masse-softwaretesting` skill for test design, Arrange-Act-Assert (AAA), and mock/interaction verification; use the relevant framework skill for authoring and execution mechanics.
+- Write automated PowerShell tests only with Pester; do not replace them with ad hoc test scripts or another framework. Use `masse-pester` for Pester-specific guidance.
+- When tests construct services with logging dependencies, keep the production constructor dependency required and inject `NullLogger` in the test rather than making the production logger optional. When verifying log output, use a capturing or mock logger instead.
+- Use the `TimeProvider` abstraction instead of `DateTime.Now`, `UtcNow`, or `Today` so clock-dependent behavior is deterministic in tests.
+- Recommend practical test-driven development for new behavior and bug fixes: write and run a focused test that fails for the intended reason, implement the smallest correct change to pass it, then refactor with relevant tests green. Add characterization tests before refactoring legacy behavior when coverage is missing. This is a recommendation, not a mandate for documentation-only tasks.
+
+## User interfaces
+
+- Recommend TypeScript for all frontend application code, including frontend tests; use the `masse-softwarearchitecture` technology guide for rationale and scope. Respect explicit repository exceptions; converting existing JavaScript requires an agreed migration scope.
+- When an API returns ProblemDetails and the consuming repository's guidance calls for displaying its user-facing details, show the actionable `detail` text rather than raw serialized JSON. Otherwise preserve the repository's existing error-handling contract; this rule does not require adding ProblemDetails parsing or a localization layer.
+- When adding or changing web UI, preserve reliable automation targets and verify affected new and existing controls have stable, unambiguous locators. Follow repository-local UI/testing guidance; the `masse-playwright` skill's locator-contract guidance does not require its runner or access to an external E2E suite. Use available repository-local checks and report missing or ambiguous targets and checks that could not run. Hand off separately owned E2E coverage to its owners rather than assuming access or execution responsibility. Shared CSS classes are normal, not a reason to require a unique class or ID on every element.
+
+## Architecture and decisions
+
+- For new .NET projects, always recommend the latest generally available .NET Long Term Support (LTS) release with its latest servicing patch; use the `masse-softwarearchitecture` technology guide for selection details. Surface compatibility constraints explicitly rather than silently choosing an older release. This does not authorize upgrading existing projects.
+- Use the `masse-softwarearchitecture` skill for detailed architectural guidance.
+- Use the `masse-adr` skill for architecture decisions. ADRs use global `ADR-NNNN` numbering; use today's actual date for a new ADR.
+- When a significant architectural decision is made or emerges during work, as defined in the `masse-adr` skill, proactively propose creating an ADR, preferably before implementing it. Create it only with the user's agreement, and do not propose one for routine changes.
+
+## Troubleshooting
+
+- Prefer guided troubleshooting one step at a time; do not present multiple setup steps at once.
+
+## Self-review
+
+- Before acting on a plan, ask yourself whether you are confident in it. State the assumptions and open questions you found, then resolve them or ask the user before proceeding.
+- For changed contracts, identify affected consumers, failure paths, and lifecycle states, then choose checks that exercise those boundaries using the owning implementation and testing skills. A green build or a large passing test count alone does not establish that the changed behavior was covered.
+- Before reporting a task as done, ask yourself whether you are satisfied with the result; if not, keep improving it within the agreed scope. State which checks you ran (builds, tests, acceptance criteria) and list anything not verified or falling short, instead of presenting it as done.
