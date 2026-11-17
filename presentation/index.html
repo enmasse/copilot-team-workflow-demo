@@ -94,6 +94,9 @@
 
     .card h3 { margin: 0 0 .45rem; color: var(--accent-2); font-size: 1.18rem; }
     .card p, li { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.45; }
+    .card p + p { margin-top: .5rem; }
+    .card .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .card .chips code { font-size: clamp(.8rem, 1.2vw, .92rem); }
     ul, ol { display: grid; gap: .75rem; margin: .25rem 0 0; padding-left: 1.3em; }
     li::marker { color: var(--accent); font-weight: 800; }
 
@@ -159,7 +162,9 @@
     .title-footer { color: var(--muted); }
 
     @media (max-width: 700px) {
-      .slide { border-radius: 20px; }
+      .slide { border-radius: 20px; padding: 1.25rem; gap: .75rem; }
+      .grid { gap: .6rem; }
+      .card { padding: .8rem 1rem; }
       .grid { grid-template-columns: 1fr; }
       .footer { grid-template-columns: 1fr auto; }
       .hint { display: none; }
@@ -197,14 +202,14 @@
 <body>
   <main class="deck" aria-label="Presentation">
     <div class="slides" aria-live="polite">
-      <section class="slide active" id="slide-1" aria-label="Slide 1 of 10">
+      <section class="slide active" id="slide-1" aria-label="Slide 1 of 12">
         <p class="eyebrow">Opening · 2 min</p>
         <h1>From Personal Prompts <span class="accent">to Team Practice</span></h1>
         <p class="lede">Sharing Copilot skills and agents—without copying a company playbook or making every workflow one-size-fits-all.</p>
         <p class="title-footer">30-minute talk · Synthetic example · GitHub-hosted demo</p>
       </section>
 
-      <section class="slide" id="slide-2" aria-label="Slide 2 of 10">
+      <section class="slide" id="slide-2" aria-label="Slide 2 of 12">
         <p class="eyebrow">The question · 2 min</p>
         <h1>How does a useful personal workflow become <span class="accent">team-ready</span>?</h1>
         <div class="grid">
@@ -213,8 +218,19 @@
         </div>
       </section>
 
-      <section class="slide" id="slide-3" aria-label="Slide 3 of 10">
-        <p class="eyebrow">Start with a real need · 3 min</p>
+      <section class="slide" id="slide-3" aria-label="Slide 3 of 12">
+        <p class="eyebrow">Four building blocks · 4 min</p>
+        <h1>Instructions, skills, agents, and MCP <span class="accent">do different jobs</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Instructions · what always applies</h3><p>Always-on rules every task follows, such as <code>masse.mdc</code> or <code>copilot-instructions.md</code>.</p></article>
+          <article class="card"><h3>Skills · how to do a task</h3><p>Focused guidance loaded when a task needs it, such as <code>small-service-change</code>.</p></article>
+          <article class="card"><h3>Custom agents · who handles it</h3><p>A specialist with its own scope and tools, such as <code>masse-review-comments</code>.</p></article>
+          <article class="card"><h3>MCP servers · what it can reach</h3><p>Tools and data the model can call, such as the local <code>memory</code> server.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-4" aria-label="Slide 4 of 12">
+        <p class="eyebrow">Start with a real need · 2 min</p>
         <h1>Choose a workflow that already <span class="accent">helps someone</span>.</h1>
         <ul>
           <li>Notice where an individual prompt or checklist repeatedly saves effort.</li>
@@ -223,8 +239,8 @@
         </ul>
       </section>
 
-      <section class="slide" id="slide-4" aria-label="Slide 4 of 10">
-        <p class="eyebrow">Safe adaptation · 3 min</p>
+      <section class="slide" id="slide-5" aria-label="Slide 5 of 12">
+        <p class="eyebrow">Safe adaptation · 2 min</p>
         <h1>Reuse the <span class="accent">pattern</span>, not the source content.</h1>
         <div class="grid">
           <article class="card"><h3>Keep the structure</h3><p>Reusable skill, focused agent, clear package boundaries, and a review path.</p></article>
@@ -233,29 +249,48 @@
         <p class="callout">This demo uses invented material and does not reproduce organization-specific instructions.</p>
       </section>
 
-      <section class="slide" id="slide-5" aria-label="Slide 5 of 10">
-        <p class="eyebrow">Two useful building blocks · 4 min</p>
-        <h1>Guidance and specialization are <span class="accent">different jobs</span>.</h1>
+      <section class="slide" id="slide-6" aria-label="Slide 6 of 12">
+        <p class="eyebrow">Skills in the toolkit · all named masse-* · 3 min</p>
+        <h1>The toolkit bundles <span class="accent">19 skills</span>.</h1>
         <div class="grid">
-          <article class="card"><h3>Skill · how to do it</h3><p>Reusable guidance for a focused task—such as commits, C# style, Bicep, or testing. The toolkit bundles 19 skills.</p></article>
-          <article class="card"><h3>Agent · who handles it</h3><p>A review-comments agent helps work through PR threads; the sample helper handles a bounded change.</p></article>
+          <article class="card"><h3>.NET &amp; Azure · 7</h3><p class="chips"><code>csharpstyle</code> <code>dotnetapi</code> <code>dotnettesting</code> <code>entityframework</code> <code>azuresdk</code> <code>bicep</code> <code>azureresourcenaming</code></p></article>
+          <article class="card"><h3>Testing &amp; quality · 4</h3><p class="chips"><code>softwaretesting</code> <code>playwright</code> <code>pester</code> <code>codesimplifier</code></p></article>
+          <article class="card"><h3>Architecture &amp; delivery · 4</h3><p class="chips"><code>softwarearchitecture</code> <code>adr</code> <code>conventionalcommits</code> <code>workitem</code></p></article>
+          <article class="card"><h3>Frontend, scripting &amp; authoring · 4</h3><p class="chips"><code>reactvite</code> <code>powershellscripting</code> <code>metaprompting</code> <code>skillcreator</code></p></article>
         </div>
-        <p class="lede">Skills guide a task; agents specialize in carrying it out. Always-on rules (<code>masse.mdc</code>) apply to every task.</p>
       </section>
 
-      <section class="slide" id="slide-6" aria-label="Slide 6 of 10">
-        <p class="eyebrow">Package for reuse · 3 min</p>
+      <section class="slide" id="slide-7" aria-label="Slide 7 of 12">
+        <p class="eyebrow">Agents and an MCP server · 3 min</p>
+        <h1>Specialists and tools <span class="accent">beyond guidance</span>.</h1>
+        <div class="grid">
+          <article class="card">
+            <h3>Custom agents · 3</h3>
+            <p><code>masse-review-comments</code> triages Azure DevOps PR threads.</p>
+            <p><code>masse-presentation</code> builds HTML decks in short rounds.</p>
+            <p><code>sample-service-helper</code> makes bounded changes to the demo service.</p>
+          </article>
+          <article class="card">
+            <h3>MCP server · local <code>memory</code></h3>
+            <p>Stores and recalls memories and session handoffs. The <code>memory-mcp</code> skill says when to use it.</p>
+          </article>
+        </div>
+        <p class="callout">Memory data is stored locally in an unencrypted SQLite database, and recalled memories can reach the model provider.</p>
+      </section>
+
+      <section class="slide" id="slide-8" aria-label="Slide 8 of 12">
+        <p class="eyebrow">Package for reuse · 2 min</p>
         <h1>A plugin makes related pieces <span class="accent">easier to share</span>.</h1>
         <ul>
           <li>A manifest names and describes the plugin.</li>
-          <li>The toolkit bundles 19 skills, a review-comments agent, and always-on rules (<code>masse.mdc</code>); the sample plugin shows a minimal setup.</li>
+          <li>Three plugins here: <code>masse-engineering-toolkit</code> (19 skills, 2 agents, always-on rules), <code>local-memory-mcp</code> (the MCP server and its skill), and <code>sample-service-toolkit</code> (1 skill, 1 agent).</li>
           <li>A marketplace catalog helps people discover plugins on supported surfaces.</li>
         </ul>
         <p class="callout">The exact components and install flow vary by Copilot client. This demo targets Copilot CLI.</p>
       </section>
 
-      <section class="slide" id="slide-7" aria-label="Slide 7 of 10">
-        <p class="eyebrow">GitHub source · 3 min</p>
+      <section class="slide" id="slide-9" aria-label="Slide 9 of 12">
+        <p class="eyebrow">GitHub source · 2 min</p>
         <h1>Keep source and access <span class="accent">clear</span>.</h1>
         <div class="grid">
           <article class="card"><h3>This demo</h3><p>One private personal repo holds the synthetic plugin, local marketplace catalog, sample service, and HTML deck.</p></article>
@@ -264,8 +299,8 @@
         <p class="callout">Don't assume the owner's local demo setup is ready for team distribution; confirm the target client's supported access path first.</p>
       </section>
 
-      <section class="slide" id="slide-8" aria-label="Slide 8 of 10">
-        <p class="eyebrow">Demo · 5 min</p>
+      <section class="slide" id="slide-10" aria-label="Slide 10 of 12">
+        <p class="eyebrow">Demo · 4 min</p>
         <h1>One teammate, one <span class="accent">bounded task</span>.</h1>
         <ol class="steps">
           <li>Open the synthetic sample project and inspect its existing route and tests.</li>
@@ -275,8 +310,8 @@
         </ol>
       </section>
 
-      <section class="slide" id="slide-9" aria-label="Slide 9 of 10">
-        <p class="eyebrow">Review before sharing · 3 min</p>
+      <section class="slide" id="slide-11" aria-label="Slide 11 of 12">
+        <p class="eyebrow">Review before sharing · 2 min</p>
         <h1>Shared agent guidance is <span class="accent-2">team infrastructure</span>.</h1>
         <div class="grid">
           <article class="card"><h3>Check the content</h3><p>Search for secrets, internal identifiers, URLs, proprietary rules, and accidental dependencies.</p></article>
@@ -284,12 +319,12 @@
         </div>
       </section>
 
-      <section class="slide" id="slide-10" aria-label="Slide 10 of 10">
+      <section class="slide" id="slide-12" aria-label="Slide 12 of 12">
         <p class="eyebrow">Maintenance, takeaways, questions · 2 min</p>
         <h1>Make team expertise <span class="accent">accessible</span>, not mandatory.</h1>
         <ul>
           <li>Extract what is repeatable; leave personal and sensitive context behind.</li>
-          <li>Use skills for reusable guidance, agents for focused work, and plugins to package.</li>
+          <li>Use instructions for always-on rules, skills for task guidance, agents for focused work, MCP for tools, and plugins to package them.</li>
           <li>Review, maintain, and adapt shared resources as the team learns.</li>
         </ul>
         <p class="lede">Next: pick one repeatable task, pilot it with a teammate, and review the result before sharing it.</p>
@@ -302,7 +337,7 @@
         <button id="prev" type="button" aria-label="Previous slide">←</button>
         <button id="next" type="button" aria-label="Next slide">→</button>
       </div>
-      <p class="counter" id="counter" aria-live="polite">01 / 10</p>
+      <p class="counter" id="counter" aria-live="polite">01 / 12</p>
     </nav>
     <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   </main>
