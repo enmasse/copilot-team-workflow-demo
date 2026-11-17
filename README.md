@@ -6,7 +6,7 @@ A synthetic example for a talk about turning an individual Copilot workflow into
 
 - `plugins/sample-service-toolkit/` — a small Agent Plugins 1.0 plugin with one skill and one Copilot-specific agent.
 - `plugins/local-memory-mcp/` — an Agent Plugins 1.0 plugin with the file-based memory MCP source and a skill for retrieval, user-consented memory writes, and session handoffs. It requires the .NET 11 SDK; SQLite data and build output are not included.
-- `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` agent and an always-on `masse.mdc` rules file.
+- `plugins/masse-engineering-toolkit/` — a fuller team toolkit: 19 `masse-*` skills (architecture, C# and .NET, Azure SDK and Bicep, testing, conventional commits, ADRs, work items, skill authoring) plus the `masse-review-comments` and `masse-presentation` (iterative HTML presentation) agents and an always-on `masse.mdc` rules file.
 - `.github/plugin/marketplace.json` — a marketplace catalog for local demo use.
 - `sample-project/` — an intentionally small Node.js service to use as the agent's task context.
 - `presentation/index.html` — a self-contained, keyboard-navigable HTML slide deck.
