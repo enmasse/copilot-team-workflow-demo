@@ -205,8 +205,8 @@
       <section class="slide active" id="slide-1" aria-label="Slide 1 of 12">
         <p class="eyebrow">Opening · 2 min</p>
         <h1>From Personal Prompts <span class="accent">to Team Practice</span></h1>
-        <p class="lede">Sharing Copilot skills and agents—without copying a company playbook or making every workflow one-size-fits-all.</p>
-        <p class="title-footer">30-minute talk · Synthetic example · GitHub-hosted demo</p>
+        <p class="lede">Making Masse engineering guidance reusable, reviewable, and adaptable across teams.</p>
+        <p class="title-footer">30-minute talk · Masse toolkit · Copilot CLI demo</p>
       </section>
 
       <section class="slide" id="slide-2" aria-label="Slide 2 of 12">
@@ -223,8 +223,8 @@
         <h1>Instructions, skills, agents, and MCP <span class="accent">do different jobs</span>.</h1>
         <div class="grid">
           <article class="card"><h3>Instructions · what always applies</h3><p>Always-on rules every task follows, such as <code>masse.mdc</code> or <code>copilot-instructions.md</code>.</p></article>
-          <article class="card"><h3>Skills · how to do a task</h3><p>Focused guidance loaded when a task needs it, such as <code>small-service-change</code>.</p></article>
-          <article class="card"><h3>Custom agents · who handles it</h3><p>A specialist with its own scope and tools, such as <code>masse-review-comments</code>.</p></article>
+          <article class="card"><h3>Skills · how to do a task</h3><p>Focused guidance for a task, such as <code>masse-conventionalcommits</code>.</p></article>
+          <article class="card"><h3>Custom agents · who handles it</h3><p>Repo specialist: <code>masse-review-comments</code>. Copilot's built-in Plan mode is not a custom agent.</p></article>
           <article class="card"><h3>MCP servers · what it can reach</h3><p>Tools and data the model can call, such as the local <code>memory</code> server.</p></article>
         </div>
       </section>
@@ -233,9 +233,9 @@
         <p class="eyebrow">Start with a real need · 2 min</p>
         <h1>Choose a workflow that already <span class="accent">helps someone</span>.</h1>
         <ul>
-          <li>Notice where an individual prompt or checklist repeatedly saves effort.</li>
-          <li>Separate the durable guidance from personal context and one-off details.</li>
-          <li>For this talk, start with a fictional Node.js service and a tiny API change.</li>
+          <li>Notice where an engineering task repeats, such as writing consistent commit messages.</li>
+          <li>Separate durable conventions from change-specific details.</li>
+          <li>Apply <code>masse-conventionalcommits</code> to a real change in the repository.</li>
         </ul>
       </section>
 
@@ -243,10 +243,10 @@
         <p class="eyebrow">Safe adaptation · 2 min</p>
         <h1>Reuse the <span class="accent">pattern</span>, not the source content.</h1>
         <div class="grid">
-          <article class="card"><h3>Keep the structure</h3><p>Reusable skill, focused agent, clear package boundaries, and a review path.</p></article>
-          <article class="card"><h3>Replace the specifics</h3><p>Invent names, instructions, examples, and data. Remove internal links and credentials.</p></article>
+          <article class="card"><h3>Keep the expertise</h3><p>Share durable engineering conventions through a skill, scoped agent, and always-on rules.</p></article>
+          <article class="card"><h3>Respect the boundaries</h3><p>Check that guidance suits its audience; remove secrets and personal context before broader reuse.</p></article>
         </div>
-        <p class="callout">This demo uses invented material and does not reproduce organization-specific instructions.</p>
+        <p class="callout">Shared guidance is a starting point for review—not a requirement that every team work identically.</p>
       </section>
 
       <section class="slide" id="slide-6" aria-label="Slide 6 of 12">
@@ -265,10 +265,9 @@
         <h1>Specialists and tools <span class="accent">beyond guidance</span>.</h1>
         <div class="grid">
           <article class="card">
-            <h3>Custom agents · 3</h3>
-            <p><code>masse-review-comments</code> triages Azure DevOps PR threads.</p>
-            <p><code>masse-presentation</code> builds HTML decks in short rounds.</p>
-            <p><code>sample-service-helper</code> makes bounded changes to the demo service.</p>
+            <h3>Custom agents · 2</h3>
+            <p><code>masse-review-comments</code> triages Azure DevOps PR threads and supports approved follow-up actions.</p>
+            <p><code>masse-presentation</code> creates and iterates on self-contained HTML decks.</p>
           </article>
           <article class="card">
             <h3>MCP server · local <code>memory</code></h3>
@@ -283,30 +282,30 @@
         <h1>A plugin makes related pieces <span class="accent">easier to share</span>.</h1>
         <ul>
           <li>A manifest names and describes the plugin.</li>
-          <li>Three plugins here: <code>masse-engineering-toolkit</code> (19 skills, 2 agents, always-on rules), <code>local-memory-mcp</code> (the MCP server and its skill), and <code>sample-service-toolkit</code> (1 skill, 1 agent).</li>
+          <li>Two plugins here: <code>masse-engineering-toolkit</code> (19 skills, 2 agents, always-on rules) and <code>local-memory-mcp</code> (the MCP server and its skill).</li>
           <li>A marketplace catalog helps people discover plugins on supported surfaces.</li>
         </ul>
-        <p class="callout">The exact components and install flow vary by Copilot client. This demo targets Copilot CLI.</p>
+        <p class="callout">Plugin components and installation vary by Copilot client; this catalog targets Copilot CLI.</p>
       </section>
 
       <section class="slide" id="slide-9" aria-label="Slide 9 of 12">
         <p class="eyebrow">GitHub source · 2 min</p>
         <h1>Keep source and access <span class="accent">clear</span>.</h1>
         <div class="grid">
-          <article class="card"><h3>This demo</h3><p>One private personal repo holds the synthetic plugin, local marketplace catalog, sample service, and HTML deck.</p></article>
+          <article class="card"><h3>This repository</h3><p>One private personal repo holds the Masse toolkit, local memory MCP source, marketplace catalog, and HTML deck.</p></article>
           <article class="card"><h3>Before team distribution</h3><p>Verify the marketplace hosting and repository-access requirements for the Copilot client you plan to use.</p></article>
         </div>
-        <p class="callout">Don't assume the owner's local demo setup is ready for team distribution; confirm the target client's supported access path first.</p>
+        <p class="callout">Before team distribution, confirm members' repository access and the target client's supported marketplace setup.</p>
       </section>
 
       <section class="slide" id="slide-10" aria-label="Slide 10 of 12">
         <p class="eyebrow">Demo · 4 min</p>
-        <h1>One teammate, one <span class="accent">bounded task</span>.</h1>
+        <h1>One skill, one <span class="accent">repeatable task</span>.</h1>
         <ol class="steps">
-          <li>Open the synthetic sample project and inspect its existing route and tests.</li>
-          <li>Use the focused helper to add <code>GET /health</code> with a small JSON response.</li>
-          <li>Follow the skill: keep the change minimal and add a focused test.</li>
-          <li>Run <code>node --test</code>, review the diff, and decide whether the result meets the request.</li>
+          <li>Choose a real change and inspect its diff.</li>
+          <li>Use <code>masse-conventionalcommits</code> to draft a commit message in the repo's required format.</li>
+          <li>Check the type, work-item scope (when applicable), and imperative description.</li>
+          <li>Compare the message to the diff, revise it, and run the repo's commit-message validation if available.</li>
         </ol>
       </section>
 
