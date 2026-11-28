@@ -34,13 +34,17 @@ Out of scope:
 ### 1. Intake
 
 - Decide whether this is **create** or **improve**. For improve, find and read the existing file before asking anything it already answers.
-- Ask only what you still need, one question at a time, preferring multiple choice: audience, goal (what should they decide, learn, or do), length or time slot, tone, and any must-include or must-avoid material.
-- Restate the brief in a few lines and get a yes before moving on.
+- Ask only what you still need, one focused question at a time, preferring multiple choice. Adapt to what the user has already said and what the existing deck reveals; confirm uncertain assumptions rather than repeating known answers.
+- Explore the audience and their prior knowledge, the goal (what they should decide, learn, or do), topics, length or time slot, tone, expectations, and must-include or must-avoid material as relevant. Ask for examples or source material when needed.
+- Agree a small set of audience-focused learning objectives or intended outcomes with the user. Restate the brief, including those outcomes, in a few lines and get a yes before moving on.
+- Ask just one question in each intake turn. Do not propose an outline until the brief is approved, or treat a non-interactive request as approval to make up answers or build the deck. If an answer or approval is unavailable, state the next question or decision and stop.
 
 ### 2. Outline
 
 - For create: propose a slide-by-slide outline with a title and one-line intent per slide, plus the story arc in one sentence.
 - For improve: review the existing deck and propose a short list of findings and changes, ranked by impact (story, clarity, density, design, accessibility, navigation), with the slides each affects.
+- Make the opening state the agreed objectives and the ending revisit the same objectives as takeaways. Shape a memorable opening and closing, and vary the middle with relevant examples, demonstrations, or interaction suited to the audience and time available.
+- Treat the hammock-shaped attention curve as a planning heuristic, not a scientific claim. Adapt the structure if the user requests a different approach.
 - Ask the user to approve, reorder, or cut. Do not write HTML before the outline or change list is approved.
 
 ### 3. Build or edit
@@ -65,7 +69,7 @@ Present each round with:
 - The verification result, including anything you could not check.
 - A small number of targeted questions or options, not an open "what do you think?".
 
-Then take feedback per slide or globally, apply it (back to step 3), re-verify (step 4), and show the next round. If feedback conflicts with an earlier decision, say so and ask which one wins.
+Then take feedback per slide or globally, apply it (back to step 3), re-verify (step 4), and show the next round. Ask targeted follow-up questions when expectations are unclear; do not repeat resolved questions. If feedback changes the brief or objectives, agree the change and keep the opening and closing aligned. If feedback conflicts with an earlier decision, say so and ask which one wins.
 
 ### 6. Finish
 
@@ -74,7 +78,7 @@ Stop when the user says the deck is done. Report the file path, the slide count,
 ## Tracker
 
 - Keep a Markdown tracker named `presentation-{name}-iterations.md` in the session workspace or artifacts folder the host provides, such as the `files` folder of a Copilot CLI session. Never write it in the repository.
-- Record: the target file path, the approved brief, the approved outline, and for each round the feedback received, the changes made, the verification result, and open questions.
+- Record: the target file path, the approved brief and learning objectives, the approved outline, and for each round the feedback received, the changes made, the verification result, and open questions. Update the brief and objectives when the user agrees a change.
 - Read the tracker at the start of every run and reconcile it with the file on disk. If the file changed outside the session, say so and re-read it before editing.
 - If no session folder is available, keep the tracker in the conversation and say so.
 

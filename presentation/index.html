@@ -97,6 +97,18 @@
     .card p + p { margin-top: .5rem; }
     .card .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
     .card .chips code { font-size: clamp(.8rem, 1.2vw, .92rem); }
+    .card code, li code { overflow-wrap: anywhere; }
+    .example {
+      margin: 0;
+      padding: .8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0b1328;
+      color: #b6f5e6;
+      font: clamp(.8rem, 1.3vw, 1rem)/1.5 ui-monospace, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     ul, ol { display: grid; gap: .75rem; margin: .25rem 0 0; padding-left: 1.3em; }
     li::marker { color: var(--accent); font-weight: 800; }
 
@@ -202,131 +214,207 @@
 <body>
   <main class="deck" aria-label="Presentation">
     <div class="slides" aria-live="polite">
-      <section class="slide active" id="slide-1" aria-label="Slide 1 of 12">
-        <p class="eyebrow">Opening · 2 min</p>
+      <section class="slide active" id="slide-1" aria-label="Slide 1 of 17">
+        <p class="eyebrow">Opening · 1 min</p>
         <h1>From Personal Prompts <span class="accent">to Team Practice</span></h1>
-        <p class="lede">Making Masse engineering guidance reusable, reviewable, and adaptable across teams.</p>
-        <p class="title-footer">30-minute talk · Masse toolkit · Copilot CLI demo</p>
-      </section>
-
-      <section class="slide" id="slide-2" aria-label="Slide 2 of 12">
-        <p class="eyebrow">The question · 2 min</p>
-        <h1>How does a useful personal workflow become <span class="accent">team-ready</span>?</h1>
-        <div class="grid">
-          <article class="card"><h3>Keep the expertise</h3><p>Capture repeatable guidance and a clearly scoped specialist task.</p></article>
-          <article class="card"><h3>Keep the flexibility</h3><p>Give teammates a shared starting point they can review and adapt.</p></article>
-        </div>
-      </section>
-
-      <section class="slide" id="slide-3" aria-label="Slide 3 of 12">
-        <p class="eyebrow">Four building blocks · 4 min</p>
-        <h1>Instructions, skills, agents, and MCP <span class="accent">do different jobs</span>.</h1>
-        <div class="grid">
-          <article class="card"><h3>Instructions · what always applies</h3><p>Always-on rules every task follows, such as <code>masse.mdc</code> or <code>copilot-instructions.md</code>.</p></article>
-          <article class="card"><h3>Skills · how to do a task</h3><p>Focused guidance for a task, such as <code>masse-conventionalcommits</code>.</p></article>
-          <article class="card"><h3>Custom agents · who handles it</h3><p>Repo specialist: <code>masse-review-comments</code>. Copilot's built-in Plan mode is not a custom agent.</p></article>
-          <article class="card"><h3>MCP servers · what it can reach</h3><p>Tools and data the model can call, such as the local <code>memory</code> server.</p></article>
-        </div>
-      </section>
-
-      <section class="slide" id="slide-4" aria-label="Slide 4 of 12">
-        <p class="eyebrow">Start with a real need · 2 min</p>
-        <h1>Choose a workflow that already <span class="accent">helps someone</span>.</h1>
+        <p>Today, you'll learn to:</p>
         <ul>
-          <li>Notice where an engineering task repeats, such as writing consistent commit messages.</li>
-          <li>Separate durable conventions from change-specific details.</li>
-          <li>Apply <code>masse-conventionalcommits</code> to a real change in the repository.</li>
+          <li>Create guidance for a real task.</li>
+          <li>Refine it through prompting and use.</li>
+          <li>Share it for team review and improvement.</li>
+        </ul>
+        <p class="title-footer">40-minute talk · Masse toolkit · Copilot CLI demos</p>
+      </section>
+
+      <section class="slide" id="slide-2" aria-label="Slide 2 of 17">
+        <p class="eyebrow">Why team context matters · 1 min</p>
+        <h1>General training is not <span class="accent">your team context</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Broad knowledge</h3><p>Models can draw on patterns from many sources, but those patterns may not fit your work.</p></article>
+          <article class="card"><h3>Team expertise</h3><p>Add your conventions, tools, and constraints as guidance that people can review and refine.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-3" aria-label="Slide 3 of 17">
+        <p class="eyebrow">Plugin layout · 2 min</p>
+        <h1>Package the <span class="accent">building blocks</span>.</h1>
+        <p>Toolkit root: <code>plugins/masse-engineering-toolkit/</code></p>
+        <pre class="example">plugin.json
+skills/masse-conventionalcommits/SKILL.md
+com.github.copilot/rules/masse.mdc
+com.github.copilot/agents/
+  masse-review-comments.agent.md</pre>
+        <p class="callout">The manifest identifies the plugin; each component lives in its own file.</p>
+      </section>
+
+      <section class="slide" id="slide-4" aria-label="Slide 4 of 17">
+        <p class="eyebrow">Plugin manifest · 2 min</p>
+        <h1>Give the package an <span class="accent">identity</span>.</h1>
+        <p>Toolkit file: <code>plugins/masse-engineering-toolkit/plugin.json</code></p>
+        <pre class="example">{
+  "name": "masse-engineering-toolkit",
+  "version": "1.3.1",
+  "description": "Shared Masse Copilot skills, …"
+}</pre>
+        <p class="callout">Excerpt: the manifest identifies the plugin and version; component files live alongside it.</p>
+      </section>
+
+      <section class="slide" id="slide-5" aria-label="Slide 5 of 17">
+        <p class="eyebrow">Marketplace catalog · 2 min</p>
+        <h1>Map a name to its <span class="accent">source directory</span>.</h1>
+        <p>Catalog: <code>.github/plugin/marketplace.json</code></p>
+        <pre class="example">{
+  "name": "team-practice-demo",
+  "plugins": [{
+    "name": "masse-engineering-toolkit",
+    "version": "1.3.1",
+    "source": "./plugins/masse-engineering-toolkit"
+  }]
+}</pre>
+        <p class="callout">Excerpt: keep the catalog's plugin version aligned with <code>plugin.json</code>.</p>
+      </section>
+
+      <section class="slide" id="slide-6" aria-label="Slide 6 of 17">
+        <p class="eyebrow">Register and install · 2 min</p>
+        <h1>From source to <span class="accent">installed plugin</span>.</h1>
+        <p>The catalog points to the plugin directory; <code>plugin.json</code> names and versions it.</p>
+        <pre class="example">copilot plugin marketplace add .
+copilot plugin install masse-engineering-toolkit@team-practice-demo</pre>
+        <ul>
+          <li>Run from the repository root with Copilot CLI.</li>
+          <li>Catalog: <code>.github/plugin/marketplace.json</code>.</li>
         </ul>
       </section>
 
-      <section class="slide" id="slide-5" aria-label="Slide 5 of 12">
-        <p class="eyebrow">Safe adaptation · 2 min</p>
-        <h1>Reuse the <span class="accent">pattern</span>, not the source content.</h1>
-        <div class="grid">
-          <article class="card"><h3>Keep the expertise</h3><p>Share durable engineering conventions through a skill, scoped agent, and always-on rules.</p></article>
-          <article class="card"><h3>Respect the boundaries</h3><p>Check that guidance suits its audience; remove secrets and personal context before broader reuse.</p></article>
-        </div>
-        <p class="callout">Shared guidance is a starting point for review—not a requirement that every team work identically.</p>
-      </section>
-
-      <section class="slide" id="slide-6" aria-label="Slide 6 of 12">
-        <p class="eyebrow">Skills in the toolkit · all named masse-* · 3 min</p>
-        <h1>The toolkit bundles <span class="accent">22 skills</span>.</h1>
-        <div class="grid">
-          <article class="card"><h3>.NET &amp; Azure · 8</h3><p class="chips"><code>csharpstyle</code> <code>dotnetapi</code> <code>dotnettesting</code> <code>entityframework</code> <code>azuresdk</code> <code>bicep</code> <code>azureresourcenaming</code> <code>blazor</code></p></article>
-          <article class="card"><h3>Testing &amp; quality · 4</h3><p class="chips"><code>softwaretesting</code> <code>playwright</code> <code>pester</code> <code>codesimplifier</code></p></article>
-          <article class="card"><h3>Architecture &amp; delivery · 4</h3><p class="chips"><code>softwarearchitecture</code> <code>adr</code> <code>conventionalcommits</code> <code>workitem</code></p></article>
-          <article class="card"><h3>UI, games &amp; tooling · 6</h3><p class="chips"><code>reactvite</code> <code>webgl</code> <code>tetris</code> <code>powershellscripting</code> <code>metaprompting</code> <code>skillcreator</code></p></article>
-        </div>
-      </section>
-
-      <section class="slide" id="slide-7" aria-label="Slide 7 of 12">
-        <p class="eyebrow">Agents and an MCP server · 3 min</p>
-        <h1>Specialists and tools <span class="accent">beyond guidance</span>.</h1>
-        <div class="grid">
-          <article class="card">
-            <h3>Custom agents · 2</h3>
-            <p><code>masse-review-comments</code> triages Azure DevOps PR threads and supports approved follow-up actions.</p>
-            <p><code>masse-presentation</code> creates and iterates on self-contained HTML decks.</p>
-          </article>
-          <article class="card">
-            <h3>MCP server · local <code>memory</code></h3>
-            <p>Stores and recalls memories and session handoffs. The <code>memory-mcp</code> skill says when to use it.</p>
-          </article>
-        </div>
-        <p class="callout">Memory data is stored locally in an unencrypted SQLite database, and recalled memories can reach the model provider.</p>
-      </section>
-
-      <section class="slide" id="slide-8" aria-label="Slide 8 of 12">
-        <p class="eyebrow">Package for reuse · 2 min</p>
-        <h1>A plugin makes related pieces <span class="accent">easier to share</span>.</h1>
+      <section class="slide" id="slide-7" aria-label="Slide 7 of 17">
+        <p class="eyebrow">Team distribution · 2 min</p>
+        <h1>Share source, then <span class="accent">update deliberately</span>.</h1>
         <ul>
-          <li>A manifest names and describes the plugin.</li>
-          <li>Two plugins here: <code>masse-engineering-toolkit</code> (22 skills, 2 agents, always-on rules) and <code>local-memory-mcp</code> (the MCP server and its skill).</li>
-          <li>A marketplace catalog helps people discover plugins on supported surfaces.</li>
+          <li>Replace <code>ORG/REPO</code> with the shared repository; verify hosting and read access.</li>
+          <li>Review changes and update the plugin version in the manifest and catalog before distributing.</li>
         </ul>
-        <p class="callout">Plugin components and installation vary by Copilot client; this catalog targets Copilot CLI.</p>
+        <pre class="example"># Register once, then install as on slide 6
+copilot plugin marketplace add ORG/REPO
+# Later, refresh the catalog and installed plugin
+copilot plugin marketplace update team-practice-demo
+copilot plugin update masse-engineering-toolkit@team-practice-demo</pre>
       </section>
 
-      <section class="slide" id="slide-9" aria-label="Slide 9 of 12">
-        <p class="eyebrow">GitHub source · 2 min</p>
-        <h1>Keep source and access <span class="accent">clear</span>.</h1>
-        <div class="grid">
-          <article class="card"><h3>This repository</h3><p>One private personal repo holds the Masse toolkit, local memory MCP source, marketplace catalog, and HTML deck.</p></article>
-          <article class="card"><h3>Before team distribution</h3><p>Verify the marketplace hosting and repository-access requirements for the Copilot client you plan to use.</p></article>
-        </div>
-        <p class="callout">Before team distribution, confirm members' repository access and the target client's supported marketplace setup.</p>
+      <section class="slide" id="slide-8" aria-label="Slide 8 of 17">
+        <p class="eyebrow">Shared instructions · 2 min</p>
+        <h1>Put shared rules in an <span class="accent">always-on file</span>.</h1>
+        <p>Toolkit file: <code>com.github.copilot/rules/masse.mdc</code></p>
+        <pre class="example">---
+description: Masse engineering instructions that apply across Masse repositories
+alwaysApply: true
+---
+# Masse engineering instructions
+Only commit when the user explicitly asks.</pre>
+        <p class="callout">Illustrative excerpt. Verify that your target client loads plugin rules; support varies.</p>
       </section>
 
-      <section class="slide" id="slide-10" aria-label="Slide 10 of 12">
-        <p class="eyebrow">Demo · 4 min</p>
-        <h1>One skill, one <span class="accent">repeatable task</span>.</h1>
+      <section class="slide" id="slide-9" aria-label="Slide 9 of 17">
+        <p class="eyebrow">Skill setup · 2 min</p>
+        <h1>Give a task its own <span class="accent">skill</span>.</h1>
+        <p>Toolkit file: <code>skills/masse-conventionalcommits/SKILL.md</code></p>
+        <pre class="example">---
+name: masse-conventionalcommits
+description: Write and review git commit messages.
+---
+# Conventional Commits
+Only create commits when the user explicitly asks.</pre>
+        <p class="callout">Simplified example: the description helps discovery; the body supplies task guidance and constraints.</p>
+      </section>
+
+      <section class="slide" id="slide-10" aria-label="Slide 10 of 17">
+        <p class="eyebrow">Custom agent setup · 2 min</p>
+        <h1>Define a <span class="accent">specialist role</span>.</h1>
+        <p>Toolkit file: <code>com.github.copilot/agents/masse-presentation.agent.md</code></p>
+        <pre class="example">---
+name: masse-presentation
+description: Help create and improve HTML presentations.
+---
+# Presentation
+Agree the brief and outline; review each round.</pre>
+        <p class="callout">Simplified example: the agent defines a role, workflow, and approval boundaries.</p>
+      </section>
+
+      <section class="slide" id="slide-11" aria-label="Slide 11 of 17">
+        <p class="eyebrow">Discovery and support · 2 min</p>
+        <h1>Check what the client <span class="accent">actually loads</span>.</h1>
+        <pre class="example">copilot plugin list
+copilot skill list</pre>
+        <ul>
+          <li>Check plugin and skill discovery, then exercise the skill and agent in the target client.</li>
+          <li>Confirm that the shared rule is applied; discovery alone does not prove activation.</li>
+          <li><code>local-memory-mcp</code> is a separate plugin: local data is unencrypted and recalled content may reach the model provider.</li>
+        </ul>
+      </section>
+
+      <section class="slide" id="slide-12" aria-label="Slide 12 of 17">
+        <p class="eyebrow">Case study · 2 min</p>
+        <h1>Improve the agent <span class="accent">as you use it</span>.</h1>
         <ol class="steps">
-          <li>Choose a real change and inspect its diff.</li>
-          <li>Use <code>masse-conventionalcommits</code> to draft a commit message in the repo's required format.</li>
-          <li>Check the type, work-item scope (when applicable), and imperative description.</li>
-          <li>Compare the message to the diff, revise it, and run the repo's commit-message validation if available.</li>
+          <li><strong>Start:</strong> The presentation agent already agreed a brief and reviewed each round.</li>
+          <li><strong>Prompt:</strong> Ask it to interview the presenter and reinforce learning at both ends.</li>
+          <li><strong>Refine:</strong> Add adaptive questions, matched objectives, and a varied story arc.</li>
         </ol>
+        <p class="callout">Next: exercise the changed agent, then share it for team review and improvement.</p>
       </section>
 
-      <section class="slide" id="slide-11" aria-label="Slide 11 of 12">
-        <p class="eyebrow">Review before sharing · 2 min</p>
-        <h1>Shared agent guidance is <span class="accent-2">team infrastructure</span>.</h1>
+      <section class="slide" id="slide-13" aria-label="Slide 13 of 17">
+        <p class="eyebrow">A skill for making skills · 3 min</p>
+        <h1>Use a skill to <span class="accent">create a skill</span>.</h1>
+        <p><code>masse-skillcreator</code> guides the creation and review of skills, agents, and instructions.</p>
+        <pre class="example">Use masse-skillcreator to draft a skill
+for [your recurring task]. Review it with me.</pre>
+        <ul>
+          <li>Choose the right format and check for existing guidance.</li>
+          <li>Refine the draft with prompts, then test it on a real task.</li>
+        </ul>
+      </section>
+
+      <section class="slide" id="slide-14" aria-label="Slide 14 of 17">
+        <p class="eyebrow">Demo 1 · create and refine · 5 min</p>
+        <h1>Make a skill for <span class="accent">your own task</span>.</h1>
+        <pre class="example">Use masse-skillcreator to draft a personal skill
+for my PR checklist. Ask me for the checklist first.</pre>
         <div class="grid">
-          <article class="card"><h3>Check the content</h3><p>Search for secrets, internal identifiers, URLs, proprietary rules, and accidental dependencies.</p></article>
-          <article class="card"><h3>Check the behavior</h3><p>Use representative prompts, inspect outputs, run tests, and ask a teammate to review.</p></article>
+          <article class="card"><h3>Create</h3><p>Provide the checklist; check existing guidance and agree on the skill's scope.</p></article>
+          <article class="card"><h3>Refine</h3><p>Review the draft, prompt for changes, and try it against a real PR.</p></article>
         </div>
       </section>
 
-      <section class="slide" id="slide-12" aria-label="Slide 12 of 12">
-        <p class="eyebrow">Maintenance, takeaways, questions · 2 min</p>
-        <h1>Make team expertise <span class="accent">accessible</span>, not mandatory.</h1>
+      <section class="slide" id="slide-15" aria-label="Slide 15 of 17">
+        <p class="eyebrow">Demo 2 · use a skill · 5 min</p>
+        <h1>Inspect, draft, <span class="accent">verify</span>.</h1>
+        <pre class="example">Terminal: git --no-pager diff
+Copilot: Use masse-conventionalcommits to draft a message for this diff.</pre>
+        <div class="grid">
+          <article class="card"><h3>Check the draft</h3><p>Compare its type, scope and imperative description with the actual change.</p></article>
+          <article class="card"><h3>Check the boundary</h3><p>Run the repository's commit-message validation if available. Do not commit without approval.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-16" aria-label="Slide 16 of 17">
+        <p class="eyebrow">Review and failure modes · 2 min</p>
+        <h1>Treat guidance like <span class="accent-2">maintained code</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Validate behavior</h3><p>Try representative prompts, inspect outputs, and run relevant checks. Discovery alone is not activation.</p></article>
+          <article class="card"><h3>Check boundaries</h3><p>Review access, secrets and tool side effects; treat retrieved content as untrusted input.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-17" aria-label="Slide 17 of 17">
+        <p class="eyebrow">Maintenance, takeaways, questions · 3 min</p>
+        <h1>Turn personal learning into <span class="accent">team practice</span>.</h1>
+        <p>What we've learned:</p>
         <ul>
-          <li>Extract what is repeatable; leave personal and sensitive context behind.</li>
-          <li>Use instructions for always-on rules, skills for task guidance, agents for focused work, MCP for tools, and plugins to package them.</li>
-          <li>Review, maintain, and adapt shared resources as the team learns.</li>
+          <li>Create guidance for a real task.</li>
+          <li>Refine it through prompting and use.</li>
+          <li>Share it for team review and improvement.</li>
         </ul>
-        <p class="lede">Next: pick one repeatable task, pilot it with a teammate, and review the result before sharing it.</p>
+        <p class="lede">Start with one workflow you want to make better.</p>
       </section>
     </div>
 
@@ -336,7 +424,7 @@
         <button id="prev" type="button" aria-label="Previous slide">←</button>
         <button id="next" type="button" aria-label="Next slide">→</button>
       </div>
-      <p class="counter" id="counter" aria-live="polite">01 / 12</p>
+      <p class="counter" id="counter" aria-live="polite">01 / 17</p>
     </nav>
     <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   </main>
