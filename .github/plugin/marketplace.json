@@ -4,8 +4,8 @@
     "name": "Demo Maintainer"
   },
   "metadata": {
-    "description": "Copilot plugins for a team-practice presentation: a sample plugin, an engineering toolkit, and a local memory MCP configuration.",
-    "version": "0.2.0"
+    "description": "Copilot plugins for a team-practice presentation: a sample plugin, an engineering toolkit, and a release-ready Masse memory MCP.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -15,10 +15,10 @@
       "source": "./plugins/sample-service-toolkit"
     },
     {
-      "name": "local-memory-mcp",
-      "description": "File-based local memory MCP source with user-consented memory and handoff guidance.",
-      "version": "0.2.1",
-      "source": "./plugins/local-memory-mcp"
+      "name": "masse-memory-mcp",
+      "description": "Self-contained local memory MCP releases with user-consented memory and handoff guidance.",
+      "version": "0.3.0",
+      "source": "./plugins/masse-memory-mcp"
     },
     {
       "name": "masse-engineering-toolkit",
