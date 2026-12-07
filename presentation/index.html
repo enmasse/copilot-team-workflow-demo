@@ -159,6 +159,15 @@
       line-height: 1.5;
     }
 
+    .placeholder {
+      padding: .7rem .9rem;
+      border: 1px dashed var(--warm);
+      border-radius: 12px;
+      color: var(--warm);
+      background: rgb(255 209 139 / 6%);
+      font-size: clamp(.85rem, 1.3vw, 1rem);
+    }
+
     code {
       padding: .12em .4em;
       border: 1px solid var(--line);
@@ -252,28 +261,72 @@
 <body>
   <main class="deck" aria-label="Presentation">
     <div class="slides" aria-live="polite">
-      <section class="slide active" id="slide-1" aria-label="Slide 1 of 19">
-        <p class="eyebrow">Opening · 1 min</p>
-        <h1>From Personal Prompts <span class="accent">to Team Practice</span></h1>
-        <p>Today, you'll learn to:</p>
+      <section class="slide active" id="slide-1" aria-label="Slide 1 of 20">
+        <p class="eyebrow">A story about making guidance reusable · 1 min</p>
+        <h1>From personal prompts to a <span class="accent">managed team plugin</span></h1>
+        <p>Follow the journey from local guidance to a shared product:</p>
         <ul>
-          <li>Create guidance for a real task.</li>
-          <li>Refine it through prompting and use.</li>
-          <li>Share it for team review and improvement.</li>
+          <li>Capture a real task in a skill or instruction.</li>
+          <li>Make it reliable across repositories and developers.</li>
+          <li>Give a text-based skillset a versioned lifecycle.</li>
         </ul>
-        <p class="title-footer">40-minute talk · Masse toolkit · Copilot CLI demos</p>
+        <p class="title-footer">Masse toolkit · Copilot CLI demos</p>
       </section>
 
-      <section class="slide" id="slide-2" aria-label="Slide 2 of 19">
-        <p class="eyebrow">Why team context matters · 1 min</p>
-        <h1>General training is not <span class="accent">your team context</span>.</h1>
+      <section class="slide" id="slide-2" aria-label="Slide 2 of 20">
+        <p class="eyebrow">Why I started · 2 min</p>
+        <h1>General training was not <span class="accent">our team context</span>.</h1>
         <div class="grid">
-          <article class="card"><h3>Broad knowledge</h3><p>Models can draw on patterns from many sources, but those patterns may not fit your work.</p></article>
-          <article class="card"><h3>Team expertise</h3><p>Add your conventions, tools, and constraints as guidance that people can review and refine.</p></article>
+          <article class="card"><h3>My starting point</h3><p>I created skills and instructions for my own recurring work, tools, and constraints.</p></article>
+          <article class="card"><h3>The useful outcome</h3><p>The guidance made Copilot's answers fit the way our team actually works.</p></article>
         </div>
+        <p class="callout">The first success was personal. The distribution problem came next.</p>
       </section>
 
-      <section class="slide" id="slide-3" aria-label="Slide 3 of 19">
+      <section class="slide" id="slide-3" aria-label="Slide 3 of 20">
+        <p class="eyebrow">Then the scope changed · 2 min</p>
+        <h1>One developer became <span class="accent">many repositories</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Same guidance</h3><p>The team needed the same conventions across several repositories.</p></article>
+          <article class="card"><h3>Different choices</h3><p>Not every developer or repository needed every skill at all times.</p></article>
+        </div>
+        <p class="lede">Copying files worked as an experiment. It did not define how changes would move, be selected, or be removed.</p>
+      </section>
+
+      <section class="slide" id="slide-4" aria-label="Slide 4 of 20">
+        <p class="eyebrow">Our first idea · 2 min</p>
+        <h1>Put everything in a script in the <span class="accent">tools repository</span>.</h1>
+        <ol class="steps">
+          <li>Keep the shared skillset in one repository.</li>
+          <li>Run a script on each developer's profile.</li>
+          <li>Assume the installed files are now the current version.</li>
+        </ol>
+        <p class="callout">This solved placement. It did not yet solve the lifecycle of the installed content.</p>
+      </section>
+
+      <section class="slide" id="slide-5" aria-label="Slide 5 of 20">
+        <p class="eyebrow">The hidden work · 3 min</p>
+        <h1>A copy script creates a <span class="accent-2">second maintenance system</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Version and updates</h3><p>Which installed set is current, what changed, and how do we prove it reached the developer?</p></article>
+          <article class="card"><h3>Selection and removal</h3><p>How can someone exclude a skill, and what removes a file that disappeared from the source?</p></article>
+        </div>
+        <p class="callout">We had to own versioning in the repository and build scripts that checked it. Manual profile installation was no longer enough.</p>
+      </section>
+
+      <section class="slide" id="slide-6" aria-label="Slide 6 of 20">
+        <p class="eyebrow">The turning point · 3 min</p>
+        <h1>If an <span class="accent">MCP is packaged in CI</span>, why not a skillset?</h1>
+        <ol class="steps">
+          <li>We had already packaged an MCP and moved version handling and validation into CI.</li>
+          <li>That process made the package release repeatable from the repository.</li>
+          <li>We recognized that a skillset is a product too, even when its contents are text documents.</li>
+        </ol>
+        <p class="placeholder"><strong>Presenter detail to add:</strong> MCP name and the concrete version/validation checks run in CI.</p>
+        <p class="lede">The medium changed. The lifecycle did not have to.</p>
+      </section>
+
+      <section class="slide" id="slide-7" aria-label="Slide 7 of 20">
         <p class="eyebrow">Plugin layout · 2 min</p>
         <h1>Package the <span class="accent">building blocks</span>.</h1>
         <p>Toolkit root: <code>plugins/masse-engineering-toolkit/</code></p>
@@ -282,63 +335,49 @@ skills/masse-conventionalcommits/SKILL.md
 com.github.copilot/rules/masse.mdc
 com.github.copilot/agents/
   masse-review-comments.agent.md</pre>
-        <p class="callout">The manifest identifies the plugin; each component lives in its own file.</p>
+        <p class="callout">The plugin gives skills, instructions, and agents one versioned home and an explicit installation boundary. Its source can be our Git repository.</p>
       </section>
 
-      <section class="slide" id="slide-4" aria-label="Slide 4 of 19">
-        <p class="eyebrow">Plugin manifest · 2 min</p>
-        <h1>Give the package an <span class="accent">identity</span>.</h1>
-        <p>Toolkit file: <code>plugins/masse-engineering-toolkit/plugin.json</code></p>
-        <pre class="example">{
-  "name": "masse-engineering-toolkit",
-  "version": "1.3.1",
-  "description": "Shared Masse Copilot skills, …"
-}</pre>
-        <p class="callout">Excerpt: the manifest identifies the plugin and version; component files live alongside it.</p>
+      <section class="slide" id="slide-8" aria-label="Slide 8 of 20">
+        <p class="eyebrow">Versioned in the repository · 3 min</p>
+        <h1>Give the package an identity — and <span class="accent">validate it</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Manifest</h3><p><code>plugin.json</code> declares the plugin name and version.</p></article>
+          <article class="card"><h3>Marketplace catalog</h3><p><code>marketplace.json</code> maps the name and version to its source directory.</p></article>
+        </div>
+        <pre class="example">plugin.json:       "version": "1.3.1"
+marketplace.json: "version": "1.3.1"
+source: "./plugins/masse-engineering-toolkit"</pre>
+        <p class="callout">CI can check the alignment, schema, and release version before the source reaches the team.</p>
       </section>
 
-      <section class="slide" id="slide-5" aria-label="Slide 5 of 19">
-        <p class="eyebrow">Marketplace catalog · 2 min</p>
-        <h1>Map a name to its <span class="accent">source directory</span>.</h1>
-        <p>Catalog: <code>.github/plugin/marketplace.json</code></p>
-        <pre class="example">{
-  "name": "team-practice-demo",
-  "plugins": [{
-    "name": "masse-engineering-toolkit",
-    "version": "1.3.1",
-    "source": "./plugins/masse-engineering-toolkit"
-  }]
-}</pre>
-        <p class="callout">Excerpt: keep the catalog's plugin version aligned with <code>plugin.json</code>.</p>
-      </section>
-
-      <section class="slide" id="slide-6" aria-label="Slide 6 of 19">
+      <section class="slide" id="slide-9" aria-label="Slide 9 of 20">
         <p class="eyebrow">Register and install · 2 min</p>
         <h1>From source to <span class="accent">installed plugin</span>.</h1>
         <p>The catalog points to the plugin directory; <code>plugin.json</code> names and versions it.</p>
-        <pre class="example">copilot plugin marketplace add .
+        <pre class="example">copilot plugin marketplace add ORG/REPO
 copilot plugin install masse-engineering-toolkit@team-practice-demo</pre>
         <ul>
-          <li>Run from the repository root with Copilot CLI.</li>
-          <li>Catalog: <code>.github/plugin/marketplace.json</code>.</li>
+          <li>Register the GitHub source once, then install the named plugin.</li>
+          <li>The source repository contains <code>.github/plugin/marketplace.json</code>.</li>
         </ul>
       </section>
 
-      <section class="slide" id="slide-7" aria-label="Slide 7 of 19">
-        <p class="eyebrow">Team distribution · 2 min</p>
-        <h1>Share source, then <span class="accent">update deliberately</span>.</h1>
+      <section class="slide" id="slide-10" aria-label="Slide 10 of 20">
+        <p class="eyebrow">Lifecycle from Git · 2 min</p>
+        <h1>Share the source, then <span class="accent">update deliberately</span>.</h1>
         <ul>
-          <li>Replace <code>ORG/REPO</code> with the shared repository; verify hosting and read access.</li>
-          <li>Review changes and update the plugin version in the manifest and catalog before distributing.</li>
+          <li>The plugin can come from the team's Git repository; verify hosting and read access.</li>
+          <li>Changes, version validation, and release checks happen in CI before distribution.</li>
         </ul>
-        <pre class="example"># Register once, then install as on slide 6
+        <pre class="example"># Register once, then install as on slide 9
 copilot plugin marketplace add ORG/REPO
 # Later, refresh the catalog and installed plugin
 copilot plugin marketplace update team-practice-demo
 copilot plugin update masse-engineering-toolkit@team-practice-demo</pre>
       </section>
 
-      <section class="slide" id="slide-8" aria-label="Slide 8 of 19">
+      <section class="slide" id="slide-11" aria-label="Slide 11 of 20">
         <p class="eyebrow">Release decision · 2 min</p>
         <h1>Choose the <span class="accent">release path</span>.</h1>
         <div class="grid">
@@ -356,7 +395,7 @@ copilot plugin update masse-engineering-toolkit@team-practice-demo</pre>
         <p class="callout">Decision rule: if the package has no MCP binary, release the version; if it ships a server, package and verify each runtime.</p>
       </section>
 
-      <section class="slide" id="slide-9" aria-label="Slide 9 of 19">
+      <section class="slide" id="slide-12" aria-label="Slide 12 of 20">
         <p class="eyebrow">Release pipeline · 2 min</p>
         <h1>Automate the <span class="accent">trusted release path</span>.</h1>
         <ol class="steps">
@@ -369,7 +408,7 @@ copilot plugin update masse-engineering-toolkit@team-practice-demo</pre>
         <p class="callout">The pipeline earns trust by failing early on metadata drift and proving the exact artifacts that were published.</p>
       </section>
 
-      <section class="slide" id="slide-10" aria-label="Slide 10 of 19">
+      <section class="slide" id="slide-13" aria-label="Slide 13 of 20">
         <p class="eyebrow">Shared instructions · 2 min</p>
         <h1>Put shared rules in an <span class="accent">always-on file</span>.</h1>
         <p>Toolkit file: <code>com.github.copilot/rules/masse.mdc</code></p>
@@ -384,34 +423,17 @@ Only commit when the user explicitly asks.</pre>
         <p class="callout">Use <code>alwaysApply: true</code> for rules that should always load, or <code>globs</code> for file-scoped instructions. The <code>description</code> explains what the rule covers.</p>
       </section>
 
-      <section class="slide" id="slide-11" aria-label="Slide 11 of 19">
-        <p class="eyebrow">Skill setup · 2 min</p>
-        <h1>Give a task its own <span class="accent">skill</span>.</h1>
-        <p>Toolkit file: <code>skills/masse-conventionalcommits/SKILL.md</code></p>
-        <pre class="example">---
-name: masse-conventionalcommits
-description: Use when writing, reviewing or validating
-  Conventional Commit messages for a git change.
----
-# Conventional Commits
-Only create commits when the user explicitly asks.</pre>
-        <p class="callout">The YAML block between <code>---</code> is frontmatter. <code>name</code> identifies the skill; <code>description</code> is its activation rule: it should say which task or situation triggers the skill. The Markdown below defines the workflow and constraints.</p>
+      <section class="slide" id="slide-14" aria-label="Slide 14 of 20">
+        <p class="eyebrow">Skills and agents · 2 min</p>
+        <h1>Specialize the <span class="accent">capability</span>.</h1>
+        <div class="grid">
+          <article class="card"><h3>Skill</h3><p>A focused task such as commit-message review. Its description supports discovery; its body defines the workflow.</p><div class="chips"><code>SKILL.md</code></div></article>
+          <article class="card"><h3>Custom agent</h3><p>A specialist role such as presentation review, with a defined process and approval boundaries.</p><div class="chips"><code>*.agent.md</code></div></article>
+        </div>
+        <p class="callout">Package the different guidance types together, but keep each one responsible for a clear job.</p>
       </section>
 
-      <section class="slide" id="slide-12" aria-label="Slide 12 of 19">
-        <p class="eyebrow">Custom agent setup · 2 min</p>
-        <h1>Define a <span class="accent">specialist role</span>.</h1>
-        <p>Toolkit file: <code>com.github.copilot/agents/masse-presentation.agent.md</code></p>
-        <pre class="example">---
-name: masse-presentation
-description: Help create and improve HTML presentations.
----
-# Presentation
-Agree the brief and outline; review each round.</pre>
-        <p class="callout"><strong>Skill:</strong> reusable task knowledge loaded into an agent when its activation rule matches. <strong>Custom agent:</strong> a separate specialist role with its own workflow, tool boundaries, and handoff/approval rules.</p>
-      </section>
-
-      <section class="slide" id="slide-13" aria-label="Slide 13 of 19">
+      <section class="slide" id="slide-15" aria-label="Slide 15 of 20">
         <p class="eyebrow">Discovery and support · 2 min</p>
         <h1>Check what the client <span class="accent">actually loads</span>.</h1>
         <pre class="example">copilot plugin list
@@ -423,30 +445,18 @@ copilot skill list</pre>
         </ul>
       </section>
 
-      <section class="slide" id="slide-14" aria-label="Slide 14 of 19">
-        <p class="eyebrow">Case study · 2 min</p>
-        <h1>Improve the agent <span class="accent">as you use it</span>.</h1>
+      <section class="slide" id="slide-16" aria-label="Slide 16 of 20">
+        <p class="eyebrow">Improve through use · 2 min</p>
+        <h1>Use a skill to <span class="accent">improve the toolkit</span>.</h1>
         <ol class="steps">
-          <li><strong>Start:</strong> The presentation agent already agreed a brief and reviewed each round.</li>
-          <li><strong>Prompt:</strong> Ask it to interview the presenter and reinforce learning at both ends.</li>
-          <li><strong>Refine:</strong> Add adaptive questions, matched objectives, and a varied story arc.</li>
+          <li><strong>Create:</strong> Use <code>masse-skillcreator</code> to draft guidance for a recurring task.</li>
+          <li><strong>Exercise:</strong> Try it on real work and inspect whether the guidance improves the outcome.</li>
+          <li><strong>Refine:</strong> Review the behavior with the team, update the text, and release a new version.</li>
         </ol>
-        <p class="callout">Next: exercise the changed agent, then share it for team review and improvement.</p>
+        <p class="callout">The presentation workflow itself becomes a concrete example: interview, agree, build, verify, and improve in rounds.</p>
       </section>
 
-      <section class="slide" id="slide-15" aria-label="Slide 15 of 19">
-        <p class="eyebrow">A skill for making skills · 3 min</p>
-        <h1>Use a skill to <span class="accent">create a skill</span>.</h1>
-        <p><code>masse-skillcreator</code> guides the creation and review of skills, agents, and instructions.</p>
-        <pre class="example">Use masse-skillcreator to draft a skill
-for [your recurring task]. Review it with me.</pre>
-        <ul>
-          <li>Choose the right format and check for existing guidance.</li>
-          <li>Refine the draft with prompts, then test it on a real task.</li>
-        </ul>
-      </section>
-
-      <section class="slide" id="slide-16" aria-label="Slide 16 of 19">
+      <section class="slide" id="slide-17" aria-label="Slide 17 of 20">
         <p class="eyebrow">Demo 1 · create and refine · 5 min</p>
         <h1>Make a skill for <span class="accent">your own task</span>.</h1>
         <pre class="example">Use masse-skillcreator to draft a personal skill
@@ -457,7 +467,7 @@ for my PR checklist. Ask me for the checklist first.</pre>
         </div>
       </section>
 
-      <section class="slide" id="slide-17" aria-label="Slide 17 of 19">
+      <section class="slide" id="slide-18" aria-label="Slide 18 of 20">
         <p class="eyebrow">Demo 2 · use a skill · 5 min</p>
         <h1>Inspect, draft, <span class="accent">verify</span>.</h1>
         <pre class="example">Terminal: git --no-pager diff
@@ -468,7 +478,7 @@ Copilot: Use masse-conventionalcommits to draft a message for this diff.</pre>
         </div>
       </section>
 
-      <section class="slide" id="slide-18" aria-label="Slide 18 of 19">
+      <section class="slide" id="slide-19" aria-label="Slide 19 of 20">
         <p class="eyebrow">Review and failure modes · 2 min</p>
         <h1>Treat guidance like <span class="accent-2">maintained code</span>.</h1>
         <div class="grid">
@@ -477,16 +487,16 @@ Copilot: Use masse-conventionalcommits to draft a message for this diff.</pre>
         </div>
       </section>
 
-      <section class="slide" id="slide-19" aria-label="Slide 19 of 19">
+      <section class="slide" id="slide-20" aria-label="Slide 20 of 20">
         <p class="eyebrow">Maintenance, takeaways, questions · 3 min</p>
-        <h1>Turn personal learning into <span class="accent">team practice</span>.</h1>
+        <h1>Text is part of the product <span class="accent">lifecycle</span>.</h1>
         <p>What we've learned:</p>
         <ul>
-          <li>Create guidance for a real task.</li>
-          <li>Refine it through prompting and use.</li>
-          <li>Share it for team review and improvement.</li>
+          <li>Recognize when local copies have become a distribution system.</li>
+          <li>Validate and version a skillset with CI, even when it only contains text.</li>
+          <li>Use a plugin to give the team a deliberate installation, update, selection, and removal model.</li>
         </ul>
-        <p class="lede">Start with one workflow you want to make better.</p>
+        <p class="lede">Start with one useful skill. Then give it a lifecycle your team can trust.</p>
       </section>
     </div>
 
@@ -497,7 +507,7 @@ Copilot: Use masse-conventionalcommits to draft a message for this diff.</pre>
         <button id="next" type="button" aria-label="Next slide">→</button>
         <button id="theme" class="theme-toggle" type="button">Theme: Dark</button>
       </div>
-      <p class="counter" id="counter" aria-live="polite">01 / 19</p>
+      <p class="counter" id="counter" aria-live="polite">01 / 20</p>
     </nav>
     <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   </main>
