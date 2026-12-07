@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "masse-memory-mcp",
+  "description": "Self-contained local memory MCP with user-consented memory and handoff guidance.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Masse"
+  },
+  "repository": "https://github.com/enmasse/copilot-team-workflow-demo",
+  "keywords": [
+    "memory",
+    "mcp",
+    "team-workflow"
+  ]
+}
