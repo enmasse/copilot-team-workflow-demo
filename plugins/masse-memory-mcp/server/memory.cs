@@ -12,6 +12,7 @@
 #:include Embedder.cs
 
 using System.ComponentModel;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using CopilotMemory;
@@ -445,12 +446,21 @@ public static class RepoName
 
 public static class MemoryCli
 {
-    private static readonly string[] Commands = ["warmup", "stats", "recall", "list"];
+    private static readonly string[] Commands = ["version", "warmup", "stats", "recall", "list"];
 
     public static bool IsCommand(string arg) => Commands.Contains(arg, StringComparer.OrdinalIgnoreCase);
 
     public static async Task<int> RunAsync(string[] args, IServiceProvider services)
     {
+        if (args[0].Equals("version", StringComparison.OrdinalIgnoreCase))
+        {
+            var informationalVersion = typeof(MemoryCli).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+                .InformationalVersion ?? "unknown";
+            Console.WriteLine(informationalVersion.Split('+')[0]);
+            return 0;
+        }
+
         var embedder = services.GetRequiredService<FoundryEmbedder>();
         var store = services.GetRequiredService<MemoryStore>();
         var tools = new MemoryTools(store, embedder);
