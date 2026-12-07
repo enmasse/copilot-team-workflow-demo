@@ -9,7 +9,7 @@ Use this guide to answer **which framework or library fits this problem?**, not 
 3. If there is no suitable established choice, use the relevant problem category below. Follow an explicit capability-based recommendation where one is given; otherwise choose the option that best fits the actual requirements.
 4. Check current support, security advisories, licensing, target-framework compatibility, deployment platform, team ownership, and integration cost before adding a dependency. A historical version pin is not a version recommendation for a new project.
 5. Explain the recommendation with its scope and meaningful exceptions. If the options are tied or not comparable, say so and evaluate the actual requirements instead of inventing a winner.
-6. Document a lasting decision through the [ADR skill](../masse-adr/SKILL.md) when appropriate. Reading this guide does not authorize creating an ADR, replacing dependencies, upgrading pinned versions, or migrating applications.
+6. Record a lasting decision in the consuming repository's established architecture-decision format when appropriate. Reading this guide does not authorize creating a decision record, choosing a new storage format, replacing dependencies, upgrading pinned versions, or migrating applications.
 
 An available implementation skill is not evidence that its framework is the default. The EF Core recommendation below is based on its capabilities, not the existence of the [Entity Framework skill](../masse-entityframework/SKILL.md), which owns implementation and migration safeguards.
 

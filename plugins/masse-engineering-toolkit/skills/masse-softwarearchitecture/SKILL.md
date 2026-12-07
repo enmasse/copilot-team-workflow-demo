@@ -22,7 +22,6 @@ Read only the guidance needed for the task:
 | Need | Owner |
 | --- | --- |
 | Choose a framework/library where the choice is open | [Technology selection guide](TECHNOLOGYGUIDE.md); adoption evidence is not needed for ordinary implementation |
-| Record a lasting architecture decision | [ADR](../masse-adr/SKILL.md) |
 | C# conventions, control flow, callbacks, task consumption, async forwarding and token mechanics | [C# Style](../masse-csharpstyle/SKILL.md) and its conditional references |
 | Shared test design, TDD, AAA, and interaction verification | [Software Testing](../masse-softwaretesting/SKILL.md); framework skills own APIs and execution |
 | ASP.NET Core endpoints, response metadata, validation and HTTP resilience | [.NET API](../masse-dotnetapi/SKILL.md) |
@@ -34,6 +33,8 @@ Read only the guidance needed for the task:
 Use the consuming repository's UI stack; do not infer Avalonia, WinUI, React, or any other default from an installed skill. Background workflows need no UI layer. Selection guidance does not authorize dependency installation, migrations, or unrelated cleanup.
 
 ## Responsibilities and dependencies
+
+For lasting decisions, first locate the consuming repository's documented architecture-decision format and accepted records. Respect that owner rather than creating a parallel format; ask the user before choosing storage or recording a new decision.
 
 - Apply SOLID proportionately: keep one cohesive responsibility, extend through useful composition, honor substitutable contracts, expose narrow consumer-focused interfaces, and depend on stable abstractions at boundaries.
 - Prefer composition for shared behavior/state. Reserve inheritance for a genuine substitutable "is-a" relationship or framework requirement; do not make unrelated DTOs/services inherit technical state merely to share it.

@@ -23,7 +23,7 @@ These rules apply across Masse repositories. Repository-specific and domain rule
 
 - Use Conventional Commits for commit messages and pull request titles that will become commit messages: `<type>[(<scope>)][!]: <description>`.
 - Use the `masse-conventionalcommits` skill when writing, reviewing, or fixing these messages; it defines the validation rules, type selection, and semantic version impact.
-- Allowed types are `feat`, `fix`, `refactor`, `style`, `docs`, `chore`, `ci`, and `test`. Use the work item ID as the scope when one applies, for example `docs(123456): add conventional commit guidance`.
+- Allowed types are `feat`, `fix`, `refactor`, `style`, `docs`, `chore`, `ci`, and `test`. Use the GitHub issue number as the scope when one applies, for example `docs(123): add conventional commit guidance`.
 - Write a short, lowercase, imperative description without a trailing period. Mark breaking changes with `!`; a `BREAKING CHANGE:` footer alone does not trigger a major version bump.
 - Only commit, amend, or rewrite history when the user explicitly asks.
 
@@ -55,8 +55,8 @@ These rules apply across Masse repositories. Repository-specific and domain rule
 
 - For new .NET projects, always recommend the latest generally available .NET Long Term Support (LTS) release with its latest servicing patch; use the `masse-softwarearchitecture` technology guide for selection details. Surface compatibility constraints explicitly rather than silently choosing an older release. This does not authorize upgrading existing projects.
 - Use the `masse-softwarearchitecture` skill for detailed architectural guidance.
-- Use the `masse-adr` skill for architecture decisions. ADRs use global `ADR-NNNN` numbering; use today's actual date for a new ADR.
-- When a significant architectural decision is made or emerges during work, as defined in the `masse-adr` skill, proactively propose creating an ADR, preferably before implementing it. Create it only with the user's agreement, and do not propose one for routine changes.
+- Find and respect accepted architecture decisions in the consuming repository's documented location. Do not invent a new ADR format or storage location for a routine implementation change.
+- Propose documenting a significant architectural decision in the repository's established architecture-decision format before implementing it. Create it only with the user's agreement and follow the repository's template and contribution process.
 
 ## Troubleshooting
 
