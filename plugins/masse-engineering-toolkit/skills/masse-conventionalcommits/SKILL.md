@@ -1,6 +1,6 @@
 ---
 name: masse-conventionalcommits
-description: Write and review git commit messages that follow Conventional Commits 1.0.0 and the Masse commit validation rules, including type choice, work item scope, breaking changes, and semantic version impact.
+description: Write and review git commit messages that follow Conventional Commits 1.0.0 and the Masse commit validation rules, including type choice, GitHub issue scope, breaking changes, and semantic version impact.
 ---
 
 # Conventional Commits
@@ -57,8 +57,8 @@ Do not use other common types, such as `build`, `perf`, or `revert`; Masse valid
 
 ### Scope
 
-- Use the Azure DevOps work item ID as the scope, for example `feat(123456): add shared Copilot material`.
-- Find the ID from the branch name (for example `feature/123456-...`), the user, or the linked work item. Ask the user if no work item ID is known; omit the scope only when the change genuinely has no work item.
+- Use the GitHub issue number as the scope, for example `feat(123): add shared Copilot material`.
+- Find the number from the branch name (for example `feature/123-...`), the user, or the linked GitHub Issue. Ask the user if no issue number is known; omit the scope only when the change genuinely has no issue.
 - Do not use a component name as scope unless the repository's own instructions say otherwise.
 
 ### Description
@@ -77,7 +77,7 @@ Do not use other common types, such as `build`, `perf`, or `revert`; Masse valid
 
 1. Inspect the change with `git --no-pager diff --staged` (or the relevant diff) and read repository instructions for overrides.
 2. Choose the type from the primary intent. If the change mixes unrelated intents, suggest splitting it into separate commits.
-3. Determine the work item ID scope.
+3. Determine the GitHub issue-number scope.
 4. Decide whether the change is breaking.
 5. Write the header, then add a body only when the why is not obvious from the header.
 6. Add required footers, such as a `Co-authored-by` trailer.
